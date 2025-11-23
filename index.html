@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome</title>
+  <style>
+    :root {
+      --bg-start: #0f172a;
+      --bg-end: #0ea5a4;
+      --card: rgba(255,255,255,0.06);
+      --accent: #10b981;
+      --text: #e6eef8;
+      --muted: #b8c6d6;
+    }
+    html,body {
+      height: 100%;
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    p.lead {
+      margin: 0 0 18px 0;
+      color: var(--muted);
+    }
+    .greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: linear-gradient(135deg,#fff2, #fff0);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2,6,23,0.45); }
+    footer {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width:520px) {
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="welcome-heading">
+      <div class="greeting" aria-hidden="false">
+        <div class="avatar" id="avatar" aria-hidden="true">AH</div>
+        <div>
+          <h1 id="welcome-heading">Welcome</h1>
+          <div id="greeting" class="lead" aria-live="polite">Hello — loading greeting…</div>
+        </div>
+      </div>
+
+      <p class="lead">
+        This is your project's front page. The greeting above adapts to local time and uses your account name for a friendly touch.
+      </p>
+
+      <a class="btn" id="get-started" href="#" role="button">Get started</a>
+
+      <footer>
+        Tip: edit index.html to change the greeting, add your logo, or connect this page to your app.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Customize this value if you want a different display name.
+      const user = "atiehamidi";
+
+      // Set avatar letters from the username (first and last letters)
+      const avatarEl = document.getElementById('avatar');
+      const initials = (user && user.length) ? (user[0] + (user.length>1 ? user[user.length-1] : '')).toUpperCase() : 'U';
+      avatarEl.textContent = initials;
+
+      // Create a friendly time-based greeting
+      const now = new Date();
+      const hour = now.getHours();
+      let greet;
+      if (hour < 6) greet = "Working late? Good early morning";
+      else if (hour < 12) greet = "Good morning";
+      else if (hour < 18) greet = "Good afternoon";
+      else greet = "Good evening";
+
+      const greetingEl = document.getElementById('greeting');
+      greetingEl.textContent = `${greet}, ${user}! Welcome to your project.`;
+
+      // Optional: Hook the Get started button to something meaningful
+      document.getElementById('get-started').addEventListener('click', function (e) {
+        e.preventDefault();
+        // Example action: scroll to README or open a getting-started section.
+        alert('Replace this action with a link to your documentation or app.');
+      });
+    })();
+  </script>
+</body>
+</html>
